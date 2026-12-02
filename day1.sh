@@ -2,15 +2,15 @@
 
 # Collect a histogram of values from the given file
 tabulate() {
-   awk '{ c[$1]++ }
+   awk '    { c[$1]++ }
         END { for (i in c) print c[i], i }' $1
 }
 
 # Product of the second column values
 product() {
    awk 'BEGIN { t = 1 }
-        { t *= $2 }
-        END { print t }'
+              { t *= $2 }
+        END   { print t }'
 }
 
 echo "Day 1, Part 1"
