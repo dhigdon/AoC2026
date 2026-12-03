@@ -1,0 +1,87 @@
+// Advent of Code 2026 - Foggy Forest
+// Convert map into tree coordinate list
+
+#include <stdio.h>
+
+
+typedef struct { int row, col; } coord;
+
+coord map[141 * 141];
+int mapcount = 0;
+
+void store_coord (int row, int col)
+{
+   map[mapcount].row = row;
+   map[mapcount].col = col;
+   ++mapcount;
+}
+
+void read_coords()
+{
+   int row = 0, col = 0;
+
+   for (;;)
+   {
+      int ch = getchar();
+
+      if (ch == -1)
+      {
+         break;
+      }
+      if (ch == '\n')
+      {
+         col = 0;
+         ++row;
+      }
+      else
+      {
+         if (ch == '#')
+         {
+            store_coord(row, col);
+         }
+         ++col;
+      }
+   }
+}
+
+int find_coord (coord c)
+{
+   for (int i = 0; i < mapcount; ++i)
+   {
+      if (map[i].row == c.row && map[i].col == c.col)
+         return 1;
+   }
+   return 0;
+}
+
+void part1()
+{
+   int count = 0;
+   for (int i = 0; i < mapcount; ++i)
+   {
+      coord const ul = map[i];
+      for (int j = i + 1; j < mapcount; ++j)
+      {
+         coord const ur = map[j];
+
+         if (ul.row == ur.row)
+         {
+            int   const s  = ur.col - ul.col;
+            coord const ll = {.row = ul.row + s, .col = ul.col};
+            coord const lr = {.row = ul.row + s, .col = ul.col + s};
+
+            if (find_coord(ll) && find_coord(lr))
+               ++count;
+         }
+         else break;
+      }
+   }
+   printf("%d\n", count);
+}
+
+void main()
+{
+   read_coords();
+   part1();
+}
+
