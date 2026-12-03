@@ -44,9 +44,9 @@ void read_coords()
    }
 }
 
-int find_coord (coord c)
+int find_coord (coord c, int start)
 {
-   for (int i = 0; i < mapcount; ++i)
+   for (int i = start; i < mapcount; ++i)
    {
       if (map[i].row == c.row && map[i].col == c.col)
          return 1;
@@ -70,7 +70,7 @@ void part1()
             coord const ll = {.row = ul.row + s, .col = ul.col};
             coord const lr = {.row = ur.row + s, .col = ur.col};
 
-            if (find_coord(ll) && find_coord(lr))
+            if (find_coord(ll, i) && find_coord(lr, i))
                ++count;
          }
          else break;
@@ -97,7 +97,7 @@ void part2()
             coord const ll = {.row = ul.row + dc, .col = ul.col - dr};
             coord const lr = {.row = ur.row + dc, .col = ur.col - dr};
 
-            if (find_coord(ll) && find_coord(lr))
+            if (find_coord(ll, i) && find_coord(lr, i))
                ++count;
          }
       }
