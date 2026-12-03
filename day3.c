@@ -68,7 +68,7 @@ void part1()
          {
             int   const s  = ur.col - ul.col;
             coord const ll = {.row = ul.row + s, .col = ul.col};
-            coord const lr = {.row = ul.row + s, .col = ul.col + s};
+            coord const lr = {.row = ur.row + s, .col = ur.col};
 
             if (find_coord(ll) && find_coord(lr))
                ++count;
@@ -76,12 +76,39 @@ void part1()
          else break;
       }
    }
-   printf("%d\n", count);
+   printf("Part 1 - %d\n", count);
+}
+
+void part2()
+{
+   int count = 0;
+   for (int i = 0; i < mapcount; ++i)
+   {
+      coord const ul = map[i];
+      for (int j = i + 1; j < mapcount; ++j)
+      {
+         coord const ur = map[j];
+
+         if (ul.col < ur.col)
+         {
+            int   const dc  = ur.col - ul.col;
+            int   const dr  = ur.row - ul.row;
+
+            coord const ll = {.row = ul.row + dc, .col = ul.col - dr};
+            coord const lr = {.row = ur.row + dc, .col = ur.col - dr};
+
+            if (find_coord(ll) && find_coord(lr))
+               ++count;
+         }
+      }
+   }
+   printf("Part 2 - %d\n", count);
 }
 
 void main()
 {
    read_coords();
    part1();
+   part2();
 }
 
